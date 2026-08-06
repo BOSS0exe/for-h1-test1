@@ -77,7 +77,9 @@ class BraveImportDataHandler : public ImportDataHandler,
   bool guide_dialog_is_requested_ = false;
 #endif
  private:
-  void OnPasswordImportFinished(base::FilePath source_path, size_t added);
+  void OnPasswordImportFinished(base::FilePath source_path,
+                                BravePasswordImporter::Result result,
+                                size_t added);
 
   std::unordered_map<base::FilePath, std::unique_ptr<BraveImporterObserver>>
       import_observers_;

@@ -22,6 +22,7 @@
 #include "chrome/test/base/testing_profile.h"
 #include "components/keyed_service/core/service_access_type.h"
 #include "components/os_crypt/async/browser/os_crypt_async.h"
+#include "components/os_crypt/async/browser/test_utils.h"
 #include "components/os_crypt/async/common/encryptor.h"
 #include "components/password_manager/core/browser/password_manager_test_utils.h"
 #include "components/password_manager/core/browser/password_store/login_database.h"
@@ -88,15 +89,21 @@ class BravePasswordImporterTest : public testing::Test {
   }
 
   // Writes `credentials` into a `Login Data` SQLite store inside the source
-  // profile directory, encrypting with the same OSCryptAsync instance the
-  // importer will later decrypt with.
+  // profile directory. By default it encrypts with the same OSCryptAsync
+  // instance the importer will later decrypt with; pass a different
+  // `encryptor` to simulate a key mismatch between the source and destination
+  // installations.
   void WriteLoginData(
-      const std::vector<password_manager::StoredCredential>& credentials) {
+      const std::vector<password_manager::StoredCredential>& credentials,
+      scoped_refptr<os_crypt_async::Encryptor> encryptor = nullptr) {
+    if (!encryptor) {
+      encryptor = GetEncryptorSync();
+    }
     base::FilePath login_data_path =
         source_path_.Append(FILE_PATH_LITERAL("Login Data"));
     password_manager::LoginDatabase database(
         login_data_path, password_manager::IsAccountStore(false));
-    ASSERT_TRUE(database.Init(base::NullCallback(), GetEncryptorSync()));
+    ASSERT_TRUE(database.Init(base::NullCallback(), std::move(encryptor)));
     for (const auto& cred : credentials) {
       ASSERT_FALSE(
           database.AddLogin(password_manager::CloneStoredCredential(cred))
@@ -106,9 +113,9 @@ class BravePasswordImporterTest : public testing::Test {
 
   size_t RunImport() {
     BravePasswordImporter importer;
-    base::test::TestFuture<size_t> future;
-    importer.Start(source_path_, profile_.get(), future.GetCallback());
-    return future.Get();
+    base::test::TestFuture<BravePasswordImporter::Result, size_t> future;
+    importer.StartImport(source_path_, profile_.get(), future.GetCallback());
+    return future.Get<1>();
   }
 
   content::BrowserTaskEnvironment task_environment_;
@@ -157,6 +164,22 @@ TEST_F(BravePasswordImporterTest, MissingLoginDataReportsZero) {
 
 TEST_F(BravePasswordImporterTest, EmptyLoginDataReportsZero) {
   WriteLoginData({});
+  EXPECT_EQ(0u, RunImport());
+  EXPECT_TRUE(password_manager::GetAllLoginsSync(password_store()).empty());
+}
+
+// When the source `Login Data` was encrypted with a different key than the
+// destination's (e.g. a keychain item was deleted and regenerated, or the
+// profile was copied from another machine), decryption must fail and no
+// credentials may leak into the destination store.
+TEST_F(BravePasswordImporterTest, KeyMismatchImportsNothing) {
+  std::vector<password_manager::StoredCredential> credentials;
+  credentials.push_back(
+      MakeCredential("https://example.com/", u"alice", u"secret1"));
+  // A fresh test Encryptor uses a random key distinct from the destination's.
+  ASSERT_NO_FATAL_FAILURE(WriteLoginData(
+      credentials, os_crypt_async::GetTestEncryptorForTesting()));
+
   EXPECT_EQ(0u, RunImport());
   EXPECT_TRUE(password_manager::GetAllLoginsSync(password_store()).empty());
 }

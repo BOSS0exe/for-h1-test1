@@ -21,24 +21,33 @@
 #include "components/password_manager/core/browser/password_store/password_store_interface.h"
 #include "components/password_manager/core/browser/password_store/stored_credential.h"
 
-namespace {
+BravePasswordImporter::ReadResult::ReadResult() = default;
+BravePasswordImporter::ReadResult::ReadResult(ReadResult&&) = default;
+BravePasswordImporter::ReadResult& BravePasswordImporter::ReadResult::operator=(
+    ReadResult&&) = default;
+BravePasswordImporter::ReadResult::~ReadResult() = default;
 
-// Runs on a background thread. Copies the source Login Data file to a
-// temporary location (to avoid conflicting with a possibly-running source
-// browser), opens it with the destination's Encryptor, and returns the
-// decrypted credentials.
-std::vector<password_manager::StoredCredential> ReadCredentialsFromLoginData(
+BravePasswordImporter::BravePasswordImporter() = default;
+BravePasswordImporter::~BravePasswordImporter() = default;
+
+// static
+BravePasswordImporter::ReadResult
+BravePasswordImporter::ReadCredentialsFromLoginData(
     const base::FilePath& login_data_path,
     scoped_refptr<os_crypt_async::Encryptor> encryptor) {
-  std::vector<password_manager::StoredCredential> credentials;
+  ReadResult read_result;
   if (!base::PathExists(login_data_path)) {
-    return credentials;
+    read_result.result = Result::kLoginDataNotFound;
+    return read_result;
   }
 
+  // Copy the source Login Data file to a temporary location to avoid
+  // conflicting with a possibly-running source browser.
   ScopedCopyFile copy_login_data(login_data_path);
   if (!copy_login_data.copy_success()) {
     LOG(ERROR) << "Failed to copy Login Data for password import";
-    return credentials;
+    read_result.result = Result::kCopyFailed;
+    return read_result;
   }
 
   password_manager::LoginDatabase database(
@@ -48,30 +57,32 @@ std::vector<password_manager::StoredCredential> ReadCredentialsFromLoginData(
           /*on_undecryptable_passwords_removed=*/base::NullCallback(),
           std::move(encryptor))) {
     LOG(ERROR) << "LoginDatabase Init() failed for password import";
-    return credentials;
+    read_result.result = Result::kDatabaseInitFailed;
+    return read_result;
   }
 
-  if (!database.GetAutofillableLogins(&credentials)) {
-    LOG(ERROR) << "Failed to read autofillable logins for password import";
-    credentials.clear();
+  // GetAllLogins returns a FormRetrievalResult, letting us distinguish a
+  // decryption/key failure from an empty database. This is the same call the
+  // password store backend uses.
+  password_manager::FormRetrievalResult retrieval_result =
+      database.GetAllLogins(&read_result.credentials);
+  if (retrieval_result != password_manager::FormRetrievalResult::kSuccess &&
+      retrieval_result != password_manager::FormRetrievalResult::
+                              kEncryptionServiceFailureWithPartialData) {
+    LOG(ERROR) << "Failed to read logins for password import, result="
+               << static_cast<int>(retrieval_result);
+    read_result.credentials.clear();
+    read_result.result = Result::kReadFailed;
+    return read_result;
   }
-  std::vector<password_manager::StoredCredential> blocklisted;
-  if (database.GetBlocklistLogins(&blocklisted)) {
-    credentials.insert(credentials.end(),
-                       std::make_move_iterator(blocklisted.begin()),
-                       std::make_move_iterator(blocklisted.end()));
-  }
-  return credentials;
+
+  read_result.result = Result::kSuccess;
+  return read_result;
 }
 
-}  // namespace
-
-BravePasswordImporter::BravePasswordImporter() = default;
-BravePasswordImporter::~BravePasswordImporter() = default;
-
-void BravePasswordImporter::Start(const base::FilePath& source_path,
-                                  Profile* destination_profile,
-                                  CompletionCallback callback) {
+void BravePasswordImporter::StartImport(const base::FilePath& source_path,
+                                        Profile* destination_profile,
+                                        CompletionCallback callback) {
   CHECK(destination_profile);
   CHECK(callback);
   source_path_ = source_path;
@@ -79,13 +90,13 @@ void BravePasswordImporter::Start(const base::FilePath& source_path,
   password_store_ = ProfilePasswordStoreFactory::GetForProfile(
       destination_profile, ServiceAccessType::EXPLICIT_ACCESS);
   if (!password_store_) {
-    std::move(callback_).Run(0);
+    std::move(callback_).Run(Result::kNoPasswordStore, 0);
     return;
   }
 
   auto* os_crypt = g_browser_process->os_crypt_async();
   if (!os_crypt) {
-    std::move(callback_).Run(0);
+    std::move(callback_).Run(Result::kNoEncryptor, 0);
     return;
   }
   os_crypt->GetInstance(base::BindOnce(&BravePasswordImporter::OnEncryptorReady,
@@ -98,19 +109,23 @@ void BravePasswordImporter::OnEncryptorReady(
       base::FilePath::StringType(FILE_PATH_LITERAL("Login Data")));
   base::ThreadPool::PostTaskAndReplyWithResult(
       FROM_HERE, {base::MayBlock(), base::TaskPriority::USER_VISIBLE},
-      base::BindOnce(&ReadCredentialsFromLoginData, login_data_path,
-                     std::move(encryptor)),
+      base::BindOnce(&BravePasswordImporter::ReadCredentialsFromLoginData,
+                     login_data_path, std::move(encryptor)),
       base::BindOnce(&BravePasswordImporter::OnCredentialsRead,
                      weak_factory_.GetWeakPtr()));
 }
 
-void BravePasswordImporter::OnCredentialsRead(
-    std::vector<password_manager::StoredCredential> credentials) {
-  if (credentials.empty() || !password_store_) {
-    std::move(callback_).Run(0);
+void BravePasswordImporter::OnCredentialsRead(ReadResult read_result) {
+  if (read_result.result != Result::kSuccess || !password_store_) {
+    std::move(callback_).Run(read_result.result, 0);
     return;
   }
-  const size_t count = credentials.size();
-  password_store_->AddLogins(std::move(credentials),
-                             base::BindOnce(std::move(callback_), count));
+  if (read_result.credentials.empty()) {
+    std::move(callback_).Run(Result::kSuccess, 0);
+    return;
+  }
+  const size_t count = read_result.credentials.size();
+  password_store_->AddLogins(
+      std::move(read_result.credentials),
+      base::BindOnce(std::move(callback_), Result::kSuccess, count));
 }
