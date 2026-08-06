@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/browser_window/public/browser_window_features.h b/chrome/browser/ui/browser_window/public/browser_window_features.h
-index 97e293aa77130a343cfdf46ad567a1a3da54718e..7984cd11035262dbb673533cc0e51f9f798c8638 100644
+index fe3b0162eba359377d04582405ac6d19b7a620ba..7f37d6a7c270cf6117701d9918c8ebced6f0e19c 100644
 --- a/chrome/browser/ui/browser_window/public/browser_window_features.h
 +++ b/chrome/browser/ui/browser_window/public/browser_window_features.h
-@@ -260,7 +260,7 @@ class AppBrowserController;
+@@ -279,7 +279,7 @@ class AppBrowserController;
  class BrowserWindowFeatures {
   public:
    BrowserWindowFeatures();

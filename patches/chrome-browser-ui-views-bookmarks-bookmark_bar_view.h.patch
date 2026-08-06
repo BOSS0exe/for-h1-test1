@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/bookmarks/bookmark_bar_view.h b/chrome/browser/ui/views/bookmarks/bookmark_bar_view.h
-index 4c0cb50bc69e1baaf25e9be74ffffcf74c9e1aed..85601dbcf5f8ce957d5c17e1e0e2f27c22c1039b 100644
+index 1480e281d7aa8c4aca5d525526ac10da545a3a03..86b1d5fdafec6746b1e2c233717c89d5540d0113 100644
 --- a/chrome/browser/ui/views/bookmarks/bookmark_bar_view.h
 +++ b/chrome/browser/ui/views/bookmarks/bookmark_bar_view.h
 @@ -263,6 +263,7 @@ class BookmarkBarView : public views::AccessiblePaneView,

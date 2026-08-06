@@ -1,8 +1,8 @@
 diff --git a/third_party/blink/renderer/platform/runtime_enabled_features.json5 b/third_party/blink/renderer/platform/runtime_enabled_features.json5
-index a09e7fc7b5253a0af4b63293de844293796d3978..3fe1b14277ed21dfd1629cce4369419de7b700f5 100644
+index d5b30577ebc025022bf8fccea604710d840ccbb8..108fa6b9bd9a4e0420c99ac6c5cdc634c999ce53 100644
 --- a/third_party/blink/renderer/platform/runtime_enabled_features.json5
 +++ b/third_party/blink/renderer/platform/runtime_enabled_features.json5
-@@ -977,6 +977,11 @@
+@@ -970,6 +970,11 @@
        name: "BoxDecorationBreakCloneLineBreaking",
        status: "test",
      },
@@ -14,7 +14,7 @@ index a09e7fc7b5253a0af4b63293de844293796d3978..3fe1b14277ed21dfd1629cce4369419d
      {
        name: "BrowserInitiatedAutomaticPictureInPicture",
        public: true,
-@@ -2999,6 +3004,7 @@
+@@ -2969,6 +2974,7 @@
        // In-development features for the File System Access API.
        name: "FileSystemAccessAPIExperimental",
        status: "experimental",
@@ -22,7 +22,7 @@ index a09e7fc7b5253a0af4b63293de844293796d3978..3fe1b14277ed21dfd1629cce4369419d
      },
      {
        // The FileSystemHandle.getCloudIdentifiers() method (see
-@@ -3013,6 +3019,7 @@
+@@ -2983,6 +2989,7 @@
        // Non-OPFS File System Access API.
        name: "FileSystemAccessLocal",
        status: {"default": "stable"},
@@ -30,7 +30,7 @@ index a09e7fc7b5253a0af4b63293de844293796d3978..3fe1b14277ed21dfd1629cce4369419d
      },
      {
        name: "FileSystemAccessLockingScheme",
-@@ -4228,6 +4235,7 @@
+@@ -4216,6 +4223,7 @@
      {
        name: "MiddleClickAutoscroll",
        status: "test",

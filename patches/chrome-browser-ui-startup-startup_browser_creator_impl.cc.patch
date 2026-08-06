@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/ui/startup/startup_browser_creator_impl.cc b/chrome/browser/ui/startup/startup_browser_creator_impl.cc
-index ee1fa51aa3762e99c05ce5d0a8945d39223df595..61e6ebee078cf4c777d3c2d2505af0db7e9b0e18 100644
+index a88c88b8113255a1214739d9a4e078fe401c8ec0..0b2a55a0aef0893606e5c4b6a4e70b4157959fed 100644
 --- a/chrome/browser/ui/startup/startup_browser_creator_impl.cc
 +++ b/chrome/browser/ui/startup/startup_browser_creator_impl.cc
-@@ -414,6 +414,7 @@ Browser* StartupBrowserCreatorImpl::OpenTabsInBrowser(
+@@ -418,6 +418,7 @@ Browser* StartupBrowserCreatorImpl::OpenTabsInBrowser(
        params.disposition = WindowOpenDisposition::CURRENT_TAB;
        params.tabstrip_add_types = ADD_NONE;
        first_tab = false;
@@ -10,7 +10,7 @@ index ee1fa51aa3762e99c05ce5d0a8945d39223df595..61e6ebee078cf4c777d3c2d2505af0db
        Navigate(&params);
        continue;
      }
-@@ -444,6 +445,7 @@ Browser* StartupBrowserCreatorImpl::OpenTabsInBrowser(
+@@ -448,6 +449,7 @@ Browser* StartupBrowserCreatorImpl::OpenTabsInBrowser(
      }
  #endif  // BUILDFLAG(ENABLE_RLZ)
  

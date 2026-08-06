@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/BUILD.gn b/chrome/browser/BUILD.gn
-index 8d446a99e5edeaa19b33475951760f90c3e99f0e..2817df5e55d6170abcfbf8852ae877fc426fdc22 100644
+index c9298a2444156bf6e455610d4190695138a43277..c55e1cddd01e13e4febf4f0933934bfbd93c1463 100644
 --- a/chrome/browser/BUILD.gn
 +++ b/chrome/browser/BUILD.gn
-@@ -4608,6 +4608,7 @@ source_set("browser") {
+@@ -4501,6 +4501,7 @@ source_set("browser") {
    if (!is_android) {
      deps += [ "//chrome/browser/contextual_cueing/internals" ]
    }
@@ -10,7 +10,7 @@ index 8d446a99e5edeaa19b33475951760f90c3e99f0e..2817df5e55d6170abcfbf8852ae877fc
  
    # This target intentionally has no sources of its own and no
    # allow_circular_includes_from; it only aggregates dependencies. Do NOT add
-@@ -4777,6 +4778,7 @@ group("browser_public_dependencies") {
+@@ -4670,6 +4671,7 @@ group("browser_public_dependencies") {
        "//components/offline_pages/core/background:background_offliner",
      ]
    }

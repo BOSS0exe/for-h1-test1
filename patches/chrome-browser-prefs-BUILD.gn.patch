@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/prefs/BUILD.gn b/chrome/browser/prefs/BUILD.gn
-index cc6f81920fc7a161b1d70463a29b0577bd59c228..52567e57da6eee835b23f1739770e3197a495a72 100644
+index a9d5a1125f9ec1f26420c9d2c933379da4a03496..68b33309d862009ed8ae00f58b6aaa48986dbda6 100644
 --- a/chrome/browser/prefs/BUILD.gn
 +++ b/chrome/browser/prefs/BUILD.gn
-@@ -206,6 +206,7 @@ source_set("impl") {
+@@ -205,6 +205,7 @@ source_set("impl") {
      "//services/preferences/tracked:features",
      "//ui/webui:buildflags",
    ]

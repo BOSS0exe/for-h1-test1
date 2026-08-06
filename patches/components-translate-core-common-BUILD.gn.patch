@@ -1,8 +1,8 @@
 diff --git a/components/translate/core/common/BUILD.gn b/components/translate/core/common/BUILD.gn
-index 19174e8fa01bd70436649731d2ef32d1d6b72bef..1b1aa7e18002fb9d86b8d66db3fa4abc761532ee 100644
+index a5ff6bb9f0e16fc4d6f746203c17d519ced0df0e..0a3c2891f7e85a33795a518b8322793baf35b218 100644
 --- a/components/translate/core/common/BUILD.gn
 +++ b/components/translate/core/common/BUILD.gn
-@@ -32,6 +32,8 @@ static_library("common") {
+@@ -36,6 +36,8 @@ static_library("common") {
      "//third_party/metrics_proto",
      "//url",
    ]

@@ -1,8 +1,8 @@
 diff --git a/ios/chrome/browser/shared/model/prefs/browser_prefs.mm b/ios/chrome/browser/shared/model/prefs/browser_prefs.mm
-index 612548b6ac7886b3be55d27b141cc9fb3c5a1ca0..81f2c64a0d6d2db489d6e32bc2def5023fe46fc0 100644
+index ae3b066f7fe8ea722cb7ff574740c531cc041cf9..96c9a33db74e1e111a56545df23756036612b671 100644
 --- a/ios/chrome/browser/shared/model/prefs/browser_prefs.mm
 +++ b/ios/chrome/browser/shared/model/prefs/browser_prefs.mm
-@@ -508,6 +508,7 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
+@@ -504,6 +504,7 @@ void RegisterLocalStatePrefs(PrefRegistrySimple* registry) {
    registry->RegisterBooleanPref(kMetricsConsentRestructureFeatureState, false);
    registry->RegisterTimePref(kObsoleteManagementPlatformLastLogTime,
                               base::Time());
@@ -10,7 +10,7 @@ index 612548b6ac7886b3be55d27b141cc9fb3c5a1ca0..81f2c64a0d6d2db489d6e32bc2def502
  }
  
  void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
-@@ -992,6 +993,7 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
+@@ -984,6 +985,7 @@ void RegisterProfilePrefs(user_prefs::PrefRegistrySyncable* registry) {
    // Deprecated 07/2026.
    registry->RegisterTimePref(kObsoleteManagementProfileLastLogTime,
                               base::Time());
@@ -18,7 +18,7 @@ index 612548b6ac7886b3be55d27b141cc9fb3c5a1ca0..81f2c64a0d6d2db489d6e32bc2def502
  }
  
  // This method should be periodically pruned of year+ old migrations.
-@@ -1023,6 +1025,7 @@ void MigrateObsoleteLocalStatePrefs(PrefService* prefs) {
+@@ -1015,6 +1017,7 @@ void MigrateObsoleteLocalStatePrefs(PrefService* prefs) {
  
    // Added 07/2026.
    prefs->ClearPref(kObsoleteManagementPlatformLastLogTime);
@@ -26,7 +26,7 @@ index 612548b6ac7886b3be55d27b141cc9fb3c5a1ca0..81f2c64a0d6d2db489d6e32bc2def502
  }
  
  // This method should be periodically pruned of year+ old migrations.
-@@ -1099,6 +1102,7 @@ void MigrateObsoleteProfilePrefs(PrefService* prefs) {
+@@ -1086,6 +1089,7 @@ void MigrateObsoleteProfilePrefs(PrefService* prefs) {
  
    // Added 07/2026.
    prefs->ClearPref(kObsoleteManagementProfileLastLogTime);

@@ -1,8 +1,8 @@
 diff --git a/chrome/browser/about_flags.cc b/chrome/browser/about_flags.cc
-index dbab4cd951bf67dddcce37cf637fa8715d711738..defddd22708212898583d2633cb65a4683b565e6 100644
+index 8bd652674fa7b88b7f4f886134d8ada7bb0aa386..1f87ca649bdf2f983fec7fc382820a8f96daf071 100644
 --- a/chrome/browser/about_flags.cc
 +++ b/chrome/browser/about_flags.cc
-@@ -4754,6 +4754,7 @@ const FeatureEntry::FeatureVariation kDictationVariations[] = {
+@@ -4786,6 +4786,7 @@ const FeatureEntry::FeatureVariation kDictationVariations[] = {
  //
  // When adding a new choice, add it to the end of the list.
  const FeatureEntry kFeatureEntries[] = {

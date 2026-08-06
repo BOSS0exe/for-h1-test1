@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/views/tabs/tab_style_views.cc b/chrome/browser/ui/views/tabs/tab_style_views.cc
-index 5ae142a178b4109ead0cbdffacf62a54f707bfc6..eba6a82c362c9167cdbb101c5e89ebe445740851 100644
+index 377607db958f93ee72a51933275efab5d2c9f883..a98d0ed04badf72eff6f07a75565673badfdf238 100644
 --- a/chrome/browser/ui/views/tabs/tab_style_views.cc
 +++ b/chrome/browser/ui/views/tabs/tab_style_views.cc
 @@ -77,11 +77,12 @@ class TabStyleViewsImpl : public TabStyleViews {
@@ -51,7 +51,7 @@ index 5ae142a178b4109ead0cbdffacf62a54f707bfc6..eba6a82c362c9167cdbb101c5e89ebe4
    float left_extension_corner_radius = extension_corner_radius;
    if (delegate_->IsLeftSplitTab()) {
      top_right_corner_radius = 0;
-@@ -927,14 +929,18 @@ void TabStyleViewsImpl::PaintSeparators(gfx::Canvas* canvas) const {
+@@ -929,14 +931,18 @@ void TabStyleViewsImpl::PaintSeparators(gfx::Canvas* canvas) const {
                                                     SK_AlphaOPAQUE));
    };
  
@@ -72,7 +72,7 @@ index 5ae142a178b4109ead0cbdffacf62a54f707bfc6..eba6a82c362c9167cdbb101c5e89ebe4
  }
  
  BrowserFrameView* TabStyleViewsImpl::GetBrowserFrameView() const {
-@@ -1034,10 +1040,12 @@ ui::metadata::TypeConverter<TabStyle::TabColors>::GetValidStrings() {
+@@ -1036,10 +1042,12 @@ ui::metadata::TypeConverter<TabStyle::TabColors>::GetValidStrings() {
  
  // TabStyleViews ---------------------------------------------------------------
  

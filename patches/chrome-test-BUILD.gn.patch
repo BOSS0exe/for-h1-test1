@@ -1,8 +1,8 @@
 diff --git a/chrome/test/BUILD.gn b/chrome/test/BUILD.gn
-index cbd501366c8013f47b6f89d9622b4c8c0f4c245d..7c3fe843ba2b783c64d14499c45751c96f6d44c9 100644
+index b988f23195e858b80b4b0e7c48e8d5510247db1c..5028cc26f4c96b41bf8ec317fe8a6fe0bb346e69 100644
 --- a/chrome/test/BUILD.gn
 +++ b/chrome/test/BUILD.gn
-@@ -560,6 +560,7 @@ static_library("test_support") {
+@@ -510,6 +510,7 @@ static_library("test_support") {
      "//ui/gl",
    ]
  
@@ -10,7 +10,7 @@ index cbd501366c8013f47b6f89d9622b4c8c0f4c245d..7c3fe843ba2b783c64d14499c45751c9
    data = []
    data_deps = []
  
-@@ -5900,6 +5901,7 @@ test("unit_tests") {
+@@ -5819,6 +5820,7 @@ test("unit_tests") {
      "//ui/webui",
      "//v8",
    ]

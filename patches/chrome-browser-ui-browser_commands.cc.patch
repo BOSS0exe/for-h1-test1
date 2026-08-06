@@ -1,5 +1,5 @@
 diff --git a/chrome/browser/ui/browser_commands.cc b/chrome/browser/ui/browser_commands.cc
-index 5a019e557b81363ca1ed7dbe693988c46122e371..078e654b0d90247cc93a323adee9fcb68ed6a5a3 100644
+index cb65cd779a0cc4547093c93fc2a4e11e49574954..0b000a4e0dbc7b4f9a087b47b1478b927b324610 100644
 --- a/chrome/browser/ui/browser_commands.cc
 +++ b/chrome/browser/ui/browser_commands.cc
 @@ -1092,7 +1092,7 @@ void Reload(BrowserWindowInterface* browser,
