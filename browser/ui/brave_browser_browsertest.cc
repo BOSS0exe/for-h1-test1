@@ -222,7 +222,7 @@ IN_PROC_BROWSER_TEST_F(BraveBrowserBrowserTest,
   // Wait till another new tab is opened.
   EXPECT_TRUE(
       base::test::RunUntil([tab_strip] { return tab_strip->count() == 1; }));
-  EXPECT_EQ(chrome::GetNewTabURL(browser),
+  EXPECT_EQ(chrome::GetNewTabURL(browser()),
             tab_strip->GetWebContentsAt(0)->GetURL().possibly_invalid_spec());
 
   ui_test_utils::NavigateToURLWithDisposition(
