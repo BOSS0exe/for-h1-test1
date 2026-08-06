@@ -1,0 +1,34 @@
+# Copyright (c) 2026 The Brave Authors. All rights reserved.
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this file,
+# You can obtain one at https://mozilla.org/MPL/2.0/.
+
+substitutions:
+  - description: |
+      Turn learning off when Windows Recall is disabled.
+
+      Windows Recall and Brave's on-device learning both retain user
+      activity locally, so disabling Recall should disable this too.
+    after_function_impl:
+      function_name: WebContentsImpl::ShouldDoLearning
+      result_var: should_do_learning
+      code: |-
+        return should_do_learning &&
+               !GetContentClient()->browser()->IsWindowsRecallDisabled();
+
+  - description: |
+      Inherit the opener's storage partition for opener-suppressed windows.
+
+      This lets Brave's Containers carry over on `noopener` navigations and
+      new tabs, instead of falling back to the default partition.
+    regex:
+      re_pattern: '(WebContentsImpl::CreateNewWindow\(.*?if \(params\.opener_suppressed\) \{)'
+      re_flags: [DOTALL]
+      replace: |-
+        \1
+            if (!is_guest &&
+                GetContentClient()->browser()->ShouldInheritStoragePartition(
+                    partition_config)) {
+              site_instance = SiteInstance::CreateForFixedStoragePartition(
+                  GetBrowserContext(), GURL(), partition_config);
+            } else /* NOLINT(readability/braces) */
