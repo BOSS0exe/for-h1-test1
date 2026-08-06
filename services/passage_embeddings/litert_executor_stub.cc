@@ -6,6 +6,7 @@
 #include <memory>
 
 #include "base/files/file.h"
+#include "brave/services/passage_embeddings/litert_executor-forward.inc"
 #include "services/passage_embeddings/passage_embedder_executor.h"
 
 namespace brave_history_embeddings {
